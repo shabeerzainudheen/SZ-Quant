@@ -1,0 +1,148 @@
+{
+  "data": {
+    "cache_dir": "data",
+    "nse_base_url": "https://www.nseindia.com",
+    "option_chain_url": "https://www.nseindia.com/api/option-chain-v3",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "ohlcv_period": "3mo",
+    "ohlcv_auto_adjust": true,
+    "bhavcopy_enabled": true,
+    "bhavcopy_retention_days": 30,
+    "enable_option_chain": true,
+    "option_chain_block_ttl_seconds": 1800,
+    "option_chain_overall_timeout_seconds": 30,
+    "option_chain_timeout_seconds": 8,
+    "option_chain_retries": 1,
+    "http_pool_maxsize": 50,
+    "nse_max_concurrent_requests": 6,
+    "symbol_fail_ttl_seconds": 300,
+    "auto_cleanup_cache": true,
+    "cache_max_age_hours": 48,
+    "ohlcv_cache_ttl_market_hours": 300,
+    "ohlcv_cache_ttl_after_hours": 86400,
+    "option_cache_ttl_market_hours": 120,
+    "option_cache_ttl_after_hours": 3600,
+    "price_cache_ttl_market_hours": 60,
+    "price_cache_ttl_after_hours": 300,
+    "validate_data_timestamps": true,
+    "description": "Cache TTL settings (in seconds): Market hours = during trading (9:15 AM - 3:30 PM IST), After hours = outside trading hours. Lower values = fresher data but more API calls."
+  },
+  "signals": {
+    "action_threshold": 25,
+    "trade_gates": {
+      "min_abs_composite_for_action": 25,
+      "min_abs_tech_score_for_action": 8,
+      "min_position_size_pct_for_action": 0.25,
+      "tech_weak_threshold": 8,
+      "options_weight_multiplier_when_tech_weak": 0.35,
+      "allow_equity_short": false,
+      "force_neutral_when_no_position": true
+    },
+    "technical_weights": {
+      "breakout": 0.2,
+      "rsi": 0.15,
+      "macd": 0.15,
+      "bollinger": 0.1,
+      "volume": 0.1,
+      "adx_trend": 0.15,
+      "atr_filter": 0.05,
+      "momentum": 0.05,
+      "regime": 0.05
+    },
+    "options_weights": {
+      "pcr": 0.4,
+      "oi_buildup": 0.3,
+      "max_pain": 0.3
+    },
+    "composite_weights": {
+      "technical": 0.4,
+      "options": 0.3,
+      "sentiment": 0.1,
+      "fundamental": 0.1,
+      "sector": 0.05,
+      "rs": 0.05
+    },
+    "fundamental_weight": 0.15,
+    "sector_weight": 0.1,
+    "rs_weight": 0.1
+  },
+  "risk": {
+    "max_position_size": 0.02,
+    "max_kelly_fraction": 0.25,
+    "stop_loss_pct": 0.02,
+    "risk_free_rate": 0.06,
+    "max_portfolio_var": 0.05,
+    "max_portfolio_var_confidence": 0.95,
+    "correlation_threshold": 0.7,
+    "max_sector_concentration": 0.2,
+    "max_drawdown_circuit_breaker": 0.15
+  },
+  "backtest": {
+    "initial_capital": 100000,
+    "commission": 0.0015,
+    "commission_breakdown": {
+      "brokerage": 0.0003,
+      "stt": 0.00025,
+      "stamp_duty": 3e-05,
+      "gst": 0.00018,
+      "sebi_charges": 1e-05,
+      "dp_charges": 1e-05,
+      "slippage": 0.0005
+    }
+  },
+  "alerts": {
+    "telegram": {
+      "enabled": false,
+      "bot_token": "",
+      "chat_id": ""
+    },
+    "score_threshold": 70
+  },
+  "screener": {
+    "skip_enhanced_analysis": false,
+    "watchlist": [],
+    "scan_interval_minutes": 60,
+    "max_parallel_workers": 5,
+    "description": "max_parallel_workers: Number of symbols to process in parallel (1-10 recommended, default: 5). Higher values = faster but more API load."
+  },
+  "stock_database": {
+    "auto_update_days": 7,
+    "auto_update_on_startup": true,
+    "include_bse_on_auto_update": false,
+    "freshness_minutes_for_analysis": 5,
+    "description": "Stock database settings: auto_update_days = days between updates, auto_update_on_startup = update on app start if needed, include_bse_on_auto_update = include BSE stocks in auto-update (slower), freshness_minutes_for_analysis = ensure DB updated within N minutes before analysis (default: 5)"
+  },
+  "market": {
+    "timezone": "Asia/Kolkata",
+    "trading_hours": {
+      "pre_open_start": "09:00",
+      "pre_open_end": "09:15",
+      "normal_start": "09:15",
+      "normal_end": "15:30",
+      "closing_start": "15:30",
+      "closing_end": "16:00"
+    },
+    "check_market_hours": true,
+    "warn_if_closed": true
+  },
+  "exchange_preference": {
+    "primary": "NSE",
+    "show_both_when_available": false,
+    "description": "Exchange preference: 'NSE' (default), 'BSE', or set 'show_both_when_available' to true to see both options"
+  },
+  "intraday_signals": {
+    "enabled": true,
+    "schedule_hour": 8,
+    "schedule_minute": 30,
+    "weights": {
+      "global_sentiment": 0.25,
+      "technical": 0.3,
+      "oi_sentiment": 0.15,
+      "vix_sentiment": 0.1,
+      "iv_skew_sentiment": 0.1,
+      "breadth": 0.1
+    },
+    "confidence_threshold": 60,
+    "description": "Intraday signal generation runs before market opens (default 8:30 AM IST). Adjust schedule_hour and schedule_minute as needed."
+  }
+}
